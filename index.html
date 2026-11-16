@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class Waitlist SMS Notification</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div>
+            <h1>ClassWaitlist</h1>
+            <p>Smart Class Booking & SMS Notification System</p>
+        </div>
+        <span class="status">● System Online</span>
+    </header>
+
+    <main class="container">
+
+        <section class="welcome">
+            <div>
+                <h2>Waitlist Management Dashboard</h2>
+                <p>Manage students, available seats and SMS notifications.</p>
+            </div>
+            <div class="seat-control">
+                <label for="seatInput">Add Available Seats</label>
+                <div class="seat-input">
+                    <input type="number" id="seatInput" min="1" placeholder="Enter seats">
+                    <button id="addSeatBtn">Add Seats</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dashboard Cards -->
+        <section class="stats">
+            <div class="stat-card">
+                <p>Total Students</p>
+                <h2 id="totalStudents">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Waiting Students</p>
+                <h2 id="waitingStudents">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Available Seats</p>
+                <h2 id="availableSeats">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>SMS Notifications</p>
+                <h2 id="totalSMS">0</h2>
+            </div>
+        </section>
+
+        <!-- Registration Form -->
+        <section class="panel">
+            <h2>Add Student to Waitlist</h2>
+
+            <form id="studentForm">
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="studentName">Student Name</label>
+                        <input type="text" id="studentName"
+                            placeholder="Enter student name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phoneNumber">Mobile Number</label>
+                        <input type="tel" id="phoneNumber"
+                            placeholder="10 digit mobile number"
+                            maxlength="10" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="className">Select Class</label>
+                        <select id="className" required>
+                            <option value="">Choose Class</option>
+                            <option value="Web Development">Web Development</option>
+                            <option value="Python Programming">Python Programming</option>
+                            <option value="Java Programming">Java Programming</option>
+                            <option value="Data Science">Data Science</option>
+                            <option value="Digital Marketing">Digital Marketing</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <button type="submit" class="primary-btn">
+                    Add to Waitlist
+                </button>
+            </form>
+
+            <p id="formMessage" class="message"></p>
+        </section>
+
+        <!-- Waitlist Table -->
+        <section class="panel">
+            <div class="section-heading">
+                <div>
+                    <h2>Student Waitlist</h2>
+                    <p>Students are processed in first-in, first-out order.</p>
+                </div>
+
+                <input type="search" id="searchInput"
+                    placeholder="Search students...">
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Position</th>
+                            <th>Student Name</th>
+                            <th>Phone</th>
+                            <th>Class</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="waitlistBody">
+                    </tbody>
+                </table>
+            </div>
+
+            <p id="emptyMessage" class="empty-message">
+                No students in the waitlist yet.
+            </p>
+        </section>
+
+        <!-- SMS History -->
+        <section class="panel">
+            <div class="section-heading">
+                <div>
+                    <h2>SMS Notification History</h2>
+                    <p>Twilio Mock SMS delivery records.</p>
+                </div>
+                <span class="mock-label">TWILIO MOCK</span>
+            </div>
+
+            <div id="smsHistory" class="sms-history">
+                <p class="empty-message">No SMS notifications yet.</p>
+            </div>
+        </section>
+
+        <footer>
+            <p>ClassWaitlist © 2026 | Twilio Mock Notification System</p>
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
